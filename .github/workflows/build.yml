@@ -210,8 +210,6 @@ jobs:
             mingw-w64-x86_64-toolchain
             mingw-w64-x86_64-cmake
             mingw-w64-x86_64-curl-winssl
-            mingw-w64-x86_64-zeromq
-            mingw-w64-x86_64-libsodium
             mingw-w64-x86_64-protobuf
             mingw-w64-x86_64-expat
             mingw-w64-x86_64-icu
@@ -238,6 +236,14 @@ jobs:
           echo "89fb61549a437d65076a092a367fcb264fc7045ee9ebef48cd81f5a76a5588f8  mingw-w64-x86_64-hidapi-0.15.0-2-any.pkg.tar.zst" | sha256sum -c
           echo "124edc26b009678a4c5e759481a364abf63ed7f2f49a53092e8bd0a47c0c0740  mingw-w64-x86_64-libusb-1.0.30-1-any.pkg.tar.zst" | sha256sum -c
           pacman -U --noconfirm mingw-w64-x86_64-hidapi-0.15.0-2-any.pkg.tar.zst mingw-w64-x86_64-libusb-1.0.30-1-any.pkg.tar.zst
+
+      - name: Install zeromq v4.3.5 and libsodium v1.0.22
+        run: |
+          # removed from the msys2 mingw64 repo; install the archived packages
+          wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-zeromq-4.3.5-5-any.pkg.tar.zst https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libsodium-1.0.22-3-any.pkg.tar.zst
+          echo "cc6774083f8f94d460267ac64165306a6989ea1d35d823c3dbf0c372b2b436ca  mingw-w64-x86_64-zeromq-4.3.5-5-any.pkg.tar.zst" | sha256sum -c
+          echo "e8d8bc169fa122eccfc3e4252615937a62fa0bd6ca21ed4912bac48d6ed2f870  mingw-w64-x86_64-libsodium-1.0.22-3-any.pkg.tar.zst" | sha256sum -c
+          pacman -U --noconfirm mingw-w64-x86_64-zeromq-4.3.5-5-any.pkg.tar.zst mingw-w64-x86_64-libsodium-1.0.22-3-any.pkg.tar.zst
 
       - name: Install boost v1.87.0
         run: |
