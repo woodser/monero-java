@@ -415,7 +415,7 @@ public class MoneroRpcConnection {
       // send http request
       HttpPost post = new HttpPost(uri.toString() + "/json_rpc");
       post.setConfig(getRequestConfig(timeoutMs == null ? this.timeoutMs : timeoutMs));
-      HttpEntity entity = new StringEntity(JsonUtils.serialize(body));
+      HttpEntity entity = new StringEntity(JsonUtils.serialize(body), ContentType.APPLICATION_JSON);
       post.setEntity(entity);
       Map<String, Object> respMap;
       synchronized (this) {
@@ -501,10 +501,8 @@ public class MoneroRpcConnection {
 
       // send http request
       HttpPost post = new HttpPost(uri.toString() + "/" + path);
-      if (params != null) {
-        HttpEntity entity = new StringEntity(JsonUtils.serialize(params));
-        post.setEntity(entity);
-      }
+      HttpEntity entity = new StringEntity(params == null ? "{}" : JsonUtils.serialize(params), ContentType.APPLICATION_JSON); // empty object if no params so the content type is sent
+      post.setEntity(entity);
       post.setConfig(getRequestConfig(timeoutMs == null ? this.timeoutMs : timeoutMs));
       Map<String, Object> respMap;
       synchronized (this) {
