@@ -196,7 +196,7 @@ public class MoneroUtils {
     GenUtils.assertNotNull("Mnemonic phrase is not initialized", mnemonic);
     GenUtils.assertFalse("Mnemonic phrase is empty", mnemonic.isEmpty());
     String[] words = mnemonic.split(" ");
-    if (words.length != MoneroUtils.NUM_MNEMONIC_WORDS) throw new Error("Mnemonic phrase is " + words.length + " words but must be " + MoneroUtils.NUM_MNEMONIC_WORDS);
+    if (words.length != MoneroUtils.NUM_MNEMONIC_WORDS) throw new MoneroError("Mnemonic phrase is " + words.length + " words but must be " + MoneroUtils.NUM_MNEMONIC_WORDS);
   }
   
   /**
