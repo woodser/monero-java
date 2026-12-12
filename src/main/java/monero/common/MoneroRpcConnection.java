@@ -45,6 +45,7 @@ import org.apache.hc.client5.http.ssl.TlsSocketStrategy;
 import org.apache.hc.client5.http.ssl.TrustAllStrategy;
 import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.HttpHeaders;
 import org.apache.hc.core5.http.io.SocketConfig;
 import org.apache.hc.core5.http.io.entity.ByteArrayEntity;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
@@ -415,7 +416,7 @@ public class MoneroRpcConnection {
       // send http request
       HttpPost post = new HttpPost(uri.toString() + "/json_rpc");
       post.setConfig(getRequestConfig(timeoutMs == null ? this.timeoutMs : timeoutMs));
-      HttpEntity entity = new StringEntity(JsonUtils.serialize(body));
+      HttpEntity entity = new StringEntity(JsonUtils.serialize(body), ContentType.APPLICATION_JSON);
       post.setEntity(entity);
       Map<String, Object> respMap;
       synchronized (this) {
@@ -502,8 +503,13 @@ public class MoneroRpcConnection {
       // send http request
       HttpPost post = new HttpPost(uri.toString() + "/" + path);
       if (params != null) {
-        HttpEntity entity = new StringEntity(JsonUtils.serialize(params));
+        // Params present: entity supplies Content-Type automatically.
+        HttpEntity entity = new StringEntity(JsonUtils.serialize(params), ContentType.APPLICATION_JSON);
         post.setEntity(entity);
+      } else {
+        // No params: send empty JSON object with explicit JSON content type to satisfy monerod #11196.
+        post.setHeader(HttpHeaders.CONTENT_TYPE, ContentType.APPLICATION_JSON.toString());
+        post.setEntity(new StringEntity("{}", ContentType.APPLICATION_JSON));
       }
       post.setConfig(getRequestConfig(timeoutMs == null ? this.timeoutMs : timeoutMs));
       Map<String, Object> respMap;
