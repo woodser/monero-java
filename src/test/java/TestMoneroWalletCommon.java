@@ -231,7 +231,7 @@ public abstract class TestMoneroWalletCommon {
       // attempt to create wallet at same path
       try {
         createWallet(new MoneroWalletConfig().setPath(path));
-        throw new Error("Should have thrown error");
+        fail("Should have thrown error");
       } catch(Exception e) {
         assertEquals("Wallet already exists: " + path, e.getMessage());
       }
@@ -239,7 +239,7 @@ public abstract class TestMoneroWalletCommon {
       // attempt to create wallet with unknown language
       try {
         createWallet(new MoneroWalletConfig().setLanguage("english")); // TODO: support lowercase?
-        throw new Error("Should have thrown error");
+        fail("Should have thrown error");
       } catch (Exception e) {
         assertEquals("Unknown language: english", e.getMessage());
       }
@@ -384,7 +384,7 @@ public abstract class TestMoneroWalletCommon {
       // attempt to create wallet at same path
       try {
         createWallet(new MoneroWalletConfig().setPath(path));
-        throw new Error("Should have thrown error");
+        fail("Should have thrown error");
       } catch(Exception e) {
         assertEquals("Wallet already exists: " + path, e.getMessage());
       }
@@ -764,7 +764,7 @@ public abstract class TestMoneroWalletCommon {
     // decode invalid address
     try {
       wallet.decodeIntegratedAddress("bad address");
-      throw new Error("Should have failed decoding bad address");
+      fail("Should have failed decoding bad address");
     } catch (MoneroError err) {
       assertEquals("Invalid address", err.getMessage());
     }
@@ -5308,7 +5308,7 @@ public abstract class TestMoneroWalletCommon {
       // wait for funds to confirm
       StartMining.startMining();
       while (!(wallet.getTx(sentTx.getHash())).isConfirmed()) {
-        if (wallet.getTx(sentTx.getHash()).isFailed()) throw new Error("Tx failed in mempool: " + sentTx.getHash());
+        if (wallet.getTx(sentTx.getHash()).isFailed()) fail("Tx failed in mempool: " + sentTx.getHash());
         daemon.waitForNextBlockHeader();
       }
       

@@ -230,6 +230,15 @@ public class TestMoneroUtils {
     testInvalidAddress("718B5D2JmMh5TJVWFbygJR15dvio5Z5B24hfSrWDzeroM8j8Lqc9sMoFE6324xg2ReaAZqHJkgfGFRugRmYHugHZ4f17Gxo", MoneroNetworkType.STAGENET);
   }
   
+  // Can validate mnemonic phrases
+  @Test
+  public void testMnemonicValidation() {
+    MoneroUtils.validateMnemonic(TestUtils.SEED);
+    assertThrows(MoneroError.class, () -> MoneroUtils.validateMnemonic(null));
+    assertThrows(MoneroError.class, () -> MoneroUtils.validateMnemonic(""));
+    assertThrows(MoneroError.class, () -> MoneroUtils.validateMnemonic("too short"));
+  }
+
   // Can validate keys
   @Test
   public void testKeyValidation() {
