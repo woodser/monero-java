@@ -1,5 +1,7 @@
 package monero.daemon.model;
 
+import java.util.Locale;
+
 import monero.common.MoneroError;
 
 /**
@@ -34,7 +36,7 @@ public enum MoneroNetworkType {
   
   public static MoneroNetworkType parse(String networkTypeStr) {
     if (networkTypeStr == null) throw new MoneroError("Cannot parse null network type");
-    switch (networkTypeStr.toLowerCase()) {
+    switch (networkTypeStr.toLowerCase(Locale.ROOT)) {
       case "mainnet": return MoneroNetworkType.MAINNET;
       case "testnet": return MoneroNetworkType.TESTNET;
       case "stagenet": return MoneroNetworkType.STAGENET;

@@ -1394,7 +1394,7 @@ public class MoneroDaemonRpc extends MoneroDaemonDefault {
     output.setTx(tx);
     for (String key : rpcOutput.keySet()) {
       Object val = rpcOutput.get(key);
-      if (key.equals("gen")) throw new Error("Output with 'gen' from daemon rpc is miner tx which we ignore (i.e. each miner input is null)");
+      if (key.equals("gen")) throw new MoneroError("Output with 'gen' from daemon rpc is miner tx which we ignore (i.e. each miner input is null)");
       else if (key.equals("key")) {
         Map<String, Object> rpcKey = (Map<String, Object>) val;
         output.setAmount(GenUtils.reconcile(output.getAmount(), (BigInteger) rpcKey.get("amount")));

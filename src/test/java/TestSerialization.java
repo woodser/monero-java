@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import monero.common.MoneroError;
 import monero.common.MoneroRpcConnection;
 import monero.common.SslOptions;
 import monero.daemon.MoneroDaemonRpc;
@@ -49,6 +51,12 @@ public class TestSerialization {
       assertEquals("fakechain".equals(network) ? MoneroNetworkType.MAINNET : MoneroNetworkType.parse(network), result.getNetworkType());
       assertEquals(result.isRegtest(), JsonUtils.toMap(result).get("isRegtest"));
     }
+    info.put("nettype", "MAINNET");
+    assertEquals(MoneroNetworkType.MAINNET, daemon.getInfo().getNetworkType());
+    info.put("nettype", "invalid");
+    assertThrows(MoneroError.class, daemon::getInfo);
+    info.put("nettype", null);
+    assertThrows(MoneroError.class, daemon::getInfo);
     info.remove("nettype");
     info.put("mainnet", true);
     assertNull(daemon.getInfo().isRegtest());
