@@ -678,9 +678,6 @@ public interface MoneroDaemon {
    * @return the enumerated network type
    */
   public static MoneroNetworkType parseNetworkType(String network) {
-    if ("mainnet".equals(network)) return MoneroNetworkType.MAINNET;
-    if ("testnet".equals(network)) return MoneroNetworkType.TESTNET;
-    if ("stagenet".equals(network)) return MoneroNetworkType.STAGENET;
-    throw new Error("Invalid network type to parse: " + network);
+    return MoneroNetworkType.parse(network);
   }
 }
