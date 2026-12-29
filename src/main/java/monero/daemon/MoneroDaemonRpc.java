@@ -1816,7 +1816,7 @@ public class MoneroDaemonRpc extends MoneroDaemonDefault {
           announceBlockHeader(header);
         }
       } catch (Exception e) {
-        e.printStackTrace();
+        MoneroUtils.log(1, "Failed to background poll daemon header: " + e.getMessage());
       }
     }
 

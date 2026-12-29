@@ -2524,7 +2524,7 @@ public class MoneroWalletRpc extends MoneroWalletDefault {
           // announce balance changes
           checkForChangedBalances(pollGeneration);
         } catch (Exception e) {
-          if (pollGeneration == generation.get() && isPolling) System.err.println("Failed to background poll wallet '" + path + "': " + e.getMessage());
+          if (pollGeneration == generation.get() && isPolling) MoneroUtils.log(1, "Failed to background poll wallet '" + path + "': " + e.getMessage());
         } finally {
           numPolling--;
         }
